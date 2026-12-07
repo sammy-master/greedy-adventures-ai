@@ -22,6 +22,9 @@ Before writing application code, the AI assistant asked three clarifying questio
 2. **Database for confirmed bookings & callbacks on Vercel:** `(Recommended) Neon Postgres (free via Vercel Storage, plus automatic local dev fallback)`
 3. **Reply email availability:** `(Recommended) Yes — draft reply confirming Baner hybrid & Mid-December availability`
 
+## Prompt 5 — Clarifying scope & launching live browser wiring (verbatim)
+> we just wanted to build a chatbot right?> also open browser mode and do all
+
 ---
 
 ## Honest Engineering Notes, Dead Ends & Course Corrections
