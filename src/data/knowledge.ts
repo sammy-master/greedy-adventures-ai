@@ -999,8 +999,20 @@ export function filterPackages(options: {
         experience.slug.includes(query)
     );
     if (matched.length > 0) {
-      entries = matched;
+      return matched;
     }
+  } else {
+    // When comparing across all destinations, show one flagship package per experience
+    // so the user sees every bookable destination (Dubai, Pattaya, Mount Abu, Pokhara).
+    const seenSlugs = new Set<string>();
+    const onePerExperience: typeof entries = [];
+    for (const entry of entries) {
+      if (!seenSlugs.has(entry.experience.slug)) {
+        seenSlugs.add(entry.experience.slug);
+        onePerExperience.push(entry);
+      }
+    }
+    return onePerExperience;
   }
 
   return entries;
