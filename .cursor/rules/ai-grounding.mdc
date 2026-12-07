@@ -1,0 +1,19 @@
+---
+description: Strict grounding and hallucination prevention for the Greedy Adventures AI assistant
+globs: ["src/app/api/chat/**/*", "src/data/**/*"]
+alwaysApply: true
+---
+
+# AI Grounding Rules
+
+1. **Single Source of Truth**: Every price, altitude, duration, inclusion, exclusion, weight/BMI limit, age limit, and cancellation term MUST come verbatim from `src/data/knowledge.ts`.
+2. **No Fabrication**:
+   - Do not invent currency conversions unless quoting exact published currencies (`AED`, `฿` THB, `₹` INR, `$` USD).
+   - Do not claim Indonesia or Russia have live bookable packages or prices—state clearly they are listed as destinations without published packages yet, and call `offerHumanSupport`.
+   - Do not invent group discounts, promo codes, hotel recommendations, or medical clearance approvals.
+3. **Honest Uncertainty + Human Handoff**:
+   - Whenever a question falls outside `src/data/knowledge.ts`, state plainly what is not listed in Greedy Adventures' published info and immediately invoke `offerHumanSupport`.
+4. **Proactive Visual Tools**:
+   - When comparing or recommending packages, call `showPackages` so the user sees structured photo/price/inclusion cards.
+   - When the user asks to see what a jump looks like or asks for photos/videos, call `showMedia`.
+   - When the user expresses intent to book or pick a date, call `prepareBooking`.

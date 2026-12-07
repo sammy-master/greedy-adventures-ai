@@ -1,0 +1,25 @@
+---
+description: Greedy Adventures exact visual theme and zero-AI-slop enforcement
+globs: ["src/app/**/*.tsx", "src/app/**/*.css", "src/components/**/*.tsx"]
+alwaysApply: true
+---
+
+# Design System Rules — Greedy Adventures
+
+1. **Typography**
+   - Display headlines: `font-display` (`League Gothic`), uppercase, `font-normal` (400), tight leading (`leading-[0.95]`).
+   - UI & body text: `font-sans` (`Inter`).
+
+2. **Color Tokens (Monochrome Editorial + Real Photography)**
+   - Surface primary: `#FFFFFF`
+   - Surface subtle: `#F5F5F5`
+   - Ink primary & solid buttons: `#111111` (hover `#262626`)
+   - Ink secondary: `#666666`
+   - Borders: `#E7E7E7` (1px hairline)
+   - Success badge (confirmed booking only): muted dark `#111111` pill or subtle `#166534` text on `#F0FDF4` border `#BBF7D0`
+
+3. **Explicitly Banned ("No AI Slop")**
+   - Zero orange, amber, violet, indigo, or purple utility classes or hex values.
+   - Zero CSS gradients on buttons, avatars, chat headers, or cards (only dark scrim on hero photography if needed for white headline contrast, matching greedyadventures.com).
+   - Zero sparkle / star / magic-wand icons (`Sparkles`, `Wand`, `Stars`, `Bot`).
+   - Zero bubbly default SaaS chat templates. Chat drawer uses crisp `rounded-2xl`, `border-[#E7E7E7]`, `#FFFFFF` canvas, and `#111111` pill actions.

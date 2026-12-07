@@ -1,0 +1,19 @@
+---
+description: Two-step explicit user confirmation invariant for bookings and database writes
+globs: ["src/app/api/bookings/**/*", "src/app/api/callbacks/**/*", "src/components/chat/BookingCard.tsx", "src/lib/db.ts"]
+alwaysApply: true
+---
+
+# Booking Confirmation & Database Safety Rules
+
+1. **Never Auto-Book from an LLM Tool Call**:
+   - The `prepareBooking` tool returns a structured draft payload only. It has zero database side effects.
+   - Only an explicit click on the **"Confirm booking"** button inside `BookingCard` triggers `POST /api/bookings`.
+2. **Strict Boundary Validation**:
+   - Validate all incoming payloads with Zod (`src/lib/validation.ts`) on the server.
+   - Verify `experienceSlug` and `packageId` exist in `src/data/knowledge.ts` before saving so prices and titles cannot be spoofed by the client.
+   - Reject past jump dates.
+3. **Parameterized Queries Only**:
+   - Use tagged template SQL queries with `@neondatabase/serverless` (`sql\`...\``) to prevent SQL injection.
+4. **Idempotent Schema Initialization**:
+   - Ensure `bookings` and `callback_requests` tables are created with `CREATE TABLE IF NOT EXISTS` before first query so cold Vercel deployments work immediately without manual migration failures.
