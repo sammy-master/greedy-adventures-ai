@@ -37,7 +37,7 @@ Match the exact visual system extracted from `https://greedyadventures.com/`:
 - `src/data/knowledge.ts` — Canonical scraped catalog, FAQs, cancellation policy, media URLs, and system-prompt serializer.
 - `src/lib/db.ts` — Repository pattern with Neon Postgres (`@neondatabase/serverless`) when `DATABASE_URL` is configured, and local file fallback (`./data/local-db.json`) for zero-friction local development.
 - `src/lib/validation.ts` — Shared Zod schemas for bookings and callback requests.
-- `src/app/api/chat/route.ts` — Vercel AI SDK (`streamText` + `@ai-sdk/google` Gemini 2.5 Flash) with 4 typed tools: `showPackages`, `showMedia`, `prepareBooking`, `offerHumanSupport`.
+- `src/app/api/chat/route.ts` — Vercel AI SDK (`streamText` + `@ai-sdk/google` Gemini 3.5 Flash-Lite) with 4 typed tools: `showPackages`, `showMedia`, `prepareBooking`, `offerHumanSupport`.
 - `src/app/api/bookings/route.ts` — Explicit confirmation endpoint (`POST` creates confirmed booking, `GET` lists bookings).
 - `src/app/api/callbacks/route.ts` — Human callback escalation persistence (`POST`).
 - `src/components/homepage/*` — Faithful replica of `greedyadventures.com` sections.

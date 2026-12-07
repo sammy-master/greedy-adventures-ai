@@ -1,6 +1,6 @@
 # Greedy Adventures — AI Booking Assistant
 
-A grounded AI skydiving concierge embedded on a faithful replica of [greedyadventures.com](https://greedyadventures.com), built with Next.js App Router, Vercel AI SDK, Gemini 2.5 Flash, and Neon Postgres.
+A grounded AI skydiving concierge embedded on a faithful replica of [greedyadventures.com](https://greedyadventures.com), built with Next.js App Router, Vercel AI SDK, Gemini 3.5 Flash-Lite, and Neon Postgres.
 
 > **Evaluation Notice:** Copyright © 2026 Saksham Sharma. Submitted exclusively for evaluation as part of the Greedy Adventures Full-Stack AI Intern application. Not licensed for commercial redistribution or production use without permission.
 
@@ -37,7 +37,7 @@ I researched four open-source chat SDKs before picking:
 | **CopilotKit** | Strong for deep app-state co-pilots and multi-agent LangGraph workflows. | Heavier runtime footprint than needed for a focused, fast consumer booking widget. |
 | **LangChain.js** | Rich RAG / chain orchestration ecosystem. | Over-engineered for a structured 6-experience catalog; adds latency and boilerplate compared to direct typed tools in Vercel AI SDK. |
 
-### Why Google Gemini 2.5 Flash (`@ai-sdk/google`)?
+### Why Google Gemini 3.5 Flash-Lite (`@ai-sdk/google`)?
 - **Reliable structured tool calling** across multi-step turns (calling `showPackages`, `showMedia`, `prepareBooking`, and `offerHumanSupport` accurately with Zod schemas).
 - **Large context window + low latency** — holds the entire verified Greedy Adventures catalog, FAQs, and cancellation policy cleanly in the system prompt without lossy chunking or RAG misses.
 - **Generous free tier** via Google AI Studio, and because it runs through Vercel AI SDK, swapping to Claude, OpenAI, or Groq is a 2-line provider change.

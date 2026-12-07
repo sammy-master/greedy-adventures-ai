@@ -46,3 +46,7 @@ Before writing application code, the AI assistant asked three clarifying questio
 5. **Visual QA caught two real UI defects before shipping:**
    - After launching the local production build in Playwright, inspecting the desktop screenshots revealed two issues: (a) the Greedy Adventures logo PNG is dark ink and needed `brightness-0 invert` on the dark unscrolled hero navbar (plus removing a duplicate text span next to it), and (b) `/favicon.ico` logged a 404 in the browser console.
    - Fixed both in commit `798a235` with an inverted hero wordmark, crisp `GA` chat header monogram, and a monochrome `src/app/icon.svg` favicon.
+
+6. **Live E2E deployment check caught a Gemini model deprecation (404):**
+   - After provisioning Neon Postgres (`neon-aquamarine-candle`) and adding `GOOGLE_GENERATIVE_AI_API_KEY` on Vercel, live browser E2E testing on `https://greedy-adventures-ai.vercel.app` showed `/api/chat` failing with HTTP 404 in Vercel Runtime Logs: `models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite`.
+   - Updated the default model in `src/app/api/chat/route.ts` to `gemini-3.5-flash-lite`, redeployed, and re-ran live E2E verification across all 4 chat flows.

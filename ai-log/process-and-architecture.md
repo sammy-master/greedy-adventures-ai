@@ -26,7 +26,7 @@ I then built in incremental, independently committable layers:
 ### Single Source of Truth (`src/data/knowledge.ts`)
 Both the homepage replica (`GreedyHomepage.tsx`) and the AI backend (`src/app/api/chat/route.ts` + `POST /api/bookings`) read from `src/data/knowledge.ts`.
 - Eliminates price/inclusion drift between the webpage and chat responses.
-- Keeps the entire curated catalog compact (~18 KB formatted text), which fits cleanly in Gemini 2.5 Flash's system prompt with zero vector-DB retrieval misses or chunk-boundary bugs—at 6 experiences and 12 packages, deterministic structured context beats brittle embedding RAG on both accuracy and latency.
+- Keeps the entire curated catalog compact (~18 KB formatted text), which fits cleanly in Gemini 3.5 Flash-Lite's system prompt with zero vector-DB retrieval misses or chunk-boundary bugs—at 6 experiences and 12 packages, deterministic structured context beats brittle embedding RAG on both accuracy and latency.
 
 ### Enforced Two-Step Booking Safety (Module Boundary)
 - `src/app/api/chat/route.ts` deliberately **never imports `src/lib/db.ts`**.
