@@ -42,3 +42,7 @@ Before writing application code, the AI assistant asked three clarifying questio
 
 4. **Tooling quirk — `gh` CLI unavailable locally:**
    - Local environment did not have GitHub CLI (`gh`) installed; used GitHub MCP (`create_repository`) + standard `git push` instead.
+
+5. **Visual QA caught two real UI defects before shipping:**
+   - After launching the local production build in Playwright, inspecting the desktop screenshots revealed two issues: (a) the Greedy Adventures logo PNG is dark ink and needed `brightness-0 invert` on the dark unscrolled hero navbar (plus removing a duplicate text span next to it), and (b) `/favicon.ico` logged a 404 in the browser console.
+   - Fixed both in commit `798a235` with an inverted hero wordmark, crisp `GA` chat header monogram, and a monochrome `src/app/icon.svg` favicon.

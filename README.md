@@ -8,7 +8,7 @@ A grounded AI skydiving concierge embedded on a faithful replica of [greedyadven
 
 ## Live Demo & Engineering Dossier
 
-- **Live App:** *(deployed on Vercel — URL added upon deployment)*
+- **Live App:** [https://greedy-adventures-ai.vercel.app](https://greedy-adventures-ai.vercel.app)
 - **AI Workflow & Unedited Prompts:** [`ai-log/prompts.md`](./ai-log/prompts.md)
 - **Architecture & Planning Note:** [`ai-log/process-and-architecture.md`](./ai-log/process-and-architecture.md)
 - **AI Guidance System:** [`CLAUDE.md`](./CLAUDE.md), [`.cursor/rules/`](./.cursor/rules), [`.claude/`](./.claude), [`ai-log/system-inventory.md`](./ai-log/system-inventory.md)
