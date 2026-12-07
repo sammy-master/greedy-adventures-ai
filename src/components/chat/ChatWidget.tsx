@@ -264,12 +264,8 @@ export function ChatWidget() {
           {/* Header */}
           <header className="flex items-center justify-between border-b border-[#E7E7E7] bg-white px-4 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] p-1.5">
-                <img
-                  src={BRAND.logoUrl}
-                  alt="Greedy Adventures"
-                  className="h-full w-full object-contain"
-                />
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] font-display text-lg uppercase tracking-wider text-white">
+                GA
               </div>
               <div>
                 <h2 className="font-display text-xl uppercase leading-none tracking-[0.03em] text-[#111111]">

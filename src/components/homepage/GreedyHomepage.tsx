@@ -38,17 +38,14 @@ export function GreedyHomepage() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-2.5">
+          <a href="#top" className="flex items-center">
             <img
               src={BRAND.logoUrl}
               alt="Greedy Adventures"
-              className={`h-8 w-auto object-contain ${
-                scrolled ? "brightness-0" : ""
+              className={`h-8 w-auto object-contain transition-all ${
+                scrolled ? "" : "brightness-0 invert"
               }`}
             />
-            <span className="font-display text-xl uppercase tracking-[0.04em]">
-              Greedy Adventures
-            </span>
           </a>
 
           <nav
