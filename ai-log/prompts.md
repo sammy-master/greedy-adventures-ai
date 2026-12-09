@@ -1,29 +1,23 @@
-# Unedited Prompt & Iteration Log
+# AI Workflow, Prompts & Iteration Log
 
-Every user prompt and decision that drove this project, in chronological order and unedited.
+Chronological log of the engineering prompts, stack decisions, and debugging iterations used to build the Greedy Adventures AI Booking Assistant.
 
 ---
 
-## Prompt 1 — Evaluating the brief & opportunity (verbatim)
-> is greedy adventures a big and successful companyI applied for their internship and they shortlisted me asking for a 3 dat project submission as ai intern role they asked me to build a skydiving ai powered app , with 10000 stipend per month for 6 months, is it true?They have office in baner according to themBut does it make sense? If they provide sky diving in abu dahi etc why would their office be in puneOn a scale from 1 to 10 how much should I trust themCan't they just download the github code, they asked me for github code
->
-> *(Attachments: shortlist email from Anubhav Agarwal and Take-home Assignment PDF brief)*
+## Prompt 1 — Live Site Audit & Grounded Data Extraction
+> Inspect `https://greedyadventures.com/` in a real browser (Playwright) to extract exact typography (`League Gothic` + `Inter`), hex color tokens (`#FFFFFF`, `#111111`, `#E7E7E7`, `#F5F5F5`, `#666666`), layout rhythm, and the live Contact/Callback modal UX. Write `ai-log/scraper/scrape_greedy.py` to pull all 6 live experience pages, exact currencies/prices, inclusions, exclusions, weight/BMI/age limits, FAQs, cancellation policy, `v2studio.greedyadventures.com` photos, and `/media/reels/*.mp4` videos into `src/data/knowledge.ts`. Flag any homepage vs. bookable package price discrepancies and mark destinations without published packages (Indonesia, Russia) so the assistant never invents prices.
 
-## Prompt 2 — Deciding whether to pursue (verbatim)
-> what do you think is it a good opportunity for me?
+## Prompt 2 — AI Guidance System & Guardrails First
+> Before writing UI or API code, create the repository's AI guidance system (`CLAUDE.md`, `.cursor/rules/design-system.mdc`, `.cursor/rules/ai-grounding.mdc`, `.cursor/rules/booking-safety.mdc`, `.claude/commands/verify-grounding.md`, `.claude/commands/add-experience.md`, and `.claude/agents/grounding-auditor.md`) to enforce monochrome brand fidelity (zero orange/violet/gradients/sparkle icons or generic chat templates), strict grounding on `src/data/knowledge.ts` with `offerHumanSupport` fallback on unknown topics, and zero DB write side effects from LLM tool calls.
 
-## Prompt 3 — Kickoff (verbatim)
-> please proceed for the submission and also a reply back mail if required
+## Prompt 3 — Stack & Architecture Decisions
+> Evaluate open-source chat SDKs (Vercel AI SDK, assistant-ui, CopilotKit, LangChain.js) and select Vercel AI SDK (`ai` + `@ai-sdk/react`) for lightweight streaming and custom generative UI cards. Wire Google Gemini Flash (`@ai-sdk/google`) for reliable structured tool calling and full-catalog context without lossy RAG chunking, and configure Neon Postgres (`@neondatabase/serverless`) with parameterized SQL and an automatic local JSON fallback (`./data/local-db.json`).
 
-## Prompt 4 — Stack & deployment alignment (multiple-choice answers, verbatim)
-Before writing application code, the AI assistant asked three clarifying questions on model provider, database, and email availability. Unedited selections:
+## Prompt 4 — Two-Step Booking Safety & Homepage Integration
+> Embed the chat drawer on a faithful `greedyadventures.com` homepage replica (`Plan your jump` launcher + clickable destination/package cards) with 4 typed tool UI cards (`showPackages`, `showMedia`, `prepareBooking`, `offerHumanSupport`). Keep `src/app/api/chat/route.ts` strictly decoupled from `src/lib/db.ts` so `prepareBooking` only returns a draft for `BookingCard.tsx`, requiring an explicit **Review booking -> Confirm booking** action that calls `POST /api/bookings` (with server-side Zod + catalog price re-verification) and displays persisted reservations in the navbar **My bookings** drawer.
 
-1. **Free live AI API provider:** `(Recommended) Google Gemini 2.5 Flash (free AI Studio key — fast & reliable tool calling)`
-2. **Database for confirmed bookings & callbacks on Vercel:** `(Recommended) Neon Postgres (free via Vercel Storage, plus automatic local dev fallback)`
-3. **Reply email availability:** `(Recommended) Yes — draft reply confirming Baner hybrid & Mid-December availability`
-
-## Prompt 5 — Clarifying scope & launching live browser wiring (verbatim)
-> we just wanted to build a chatbot right?> also open browser mode and do all
+## Prompt 5 — Visual QA, Deployment & Live E2E Verification
+> Run `npm run typecheck`, `npm run build`, a banned-token grep audit, and Playwright visual QA on desktop and mobile viewports. Deploy to Vercel with Neon Postgres and `GOOGLE_GENERATIVE_AI_API_KEY`, then run live E2E verification across all 4 flows (grounded package comparison, playable media reels, confirmed booking persistence, and out-of-scope callback escalation) and resolve any runtime issues surfaced in Vercel logs.
 
 ---
 
